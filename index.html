@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's Analytics | Insights Profesionales</title>
+    <meta name="description" content="Reseñas de McDonald's.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="monogram-bg"></div>
+    <div id="scroll-progress"></div>
+    <header>
+        <div class="logo">
+            <img src="McDonalds-logo-11.png" alt="McDonald's Logo">
+            <span>Analytics</span>
+        </div>
+        <div class="header-actions">
+            <div class="search-container">
+                <i data-lucide="search"></i>
+                <input type="text" id="global-search" placeholder="Buscar reseñas o locales...">
+            </div>
+            <button id="theme-toggle" class="icon-btn" title="Cambiar tema">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+            <button id="export-data" class="btn btn-outline" title="Exportar reporte">
+                <i data-lucide="download"></i>
+                <span>Reporte</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container reveal">
+        <header class="dashboard-header reveal" style="animation-delay: 0.1s">
+            <h1>Insights de Experiencia</h1>
+            <p>Análisis avanzado de reseñas mediante IA para la optimización de la experiencia del cliente.</p>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <section class="stats-grid reveal" id="stats-dashboard" style="animation-delay: 0.2s">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="users" style="color: var(--mc-red);"></i>
+                    <h3>Total Reseñas</h3>
+                </div>
+                <div class="value" id="total-count">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="star" style="color: var(--mc-yellow);"></i>
+                    <h3>Rating Google</h3>
+                </div>
+                <div class="value" id="avg-google">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="brain" style="color: #2196F3;"></i>
+                    <h3>Rating IA</h3>
+                </div>
+                <div class="value" id="avg-ia">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <i data-lucide="smile" style="color: var(--mc-green);"></i>
+                    <h3>Satisfacción</h3>
+                </div>
+                <div class="value" id="satisfaction">-</div>
+            </div>
+        </section>
+
+        <!-- Rating Distribution -->
+        <section class="distribution-card reveal" style="animation-delay: 0.3s">
+            <div class="dist-header">
+                <h3>Distribución de Sentimiento</h3>
+                <span class="dist-summary" id="dist-summary">Calculando tendencia...</span>
+            </div>
+            <div class="dist-bars">
+                <div class="dist-item">
+                    <span>Positivo</span>
+                    <div class="dist-bar-bg">
+                        <div id="bar-good" class="dist-bar-fill good" style="width: 0%"></div>
+                    </div>
+                    <span id="label-good">0%</span>
+                </div>
+                <div class="dist-item">
+                    <span>Neutral</span>
+                    <div class="dist-bar-bg">
+                        <div id="bar-neutral" class="dist-bar-fill neutral" style="width: 0%"></div>
+                    </div>
+                    <span id="label-neutral">0%</span>
+                </div>
+                <div class="dist-item">
+                    <span>Negativo</span>
+                    <div class="dist-bar-bg">
+                        <div id="bar-bad" class="dist-bar-fill bad" style="width: 0%"></div>
+                    </div>
+                    <span id="label-bad">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Insights Grid -->
+        <!-- 
+        <section class="insights-grid reveal" style="animation-delay: 0.4s">
+            <div class="insight-card">
+                <div class="insight-header"><i data-lucide="message-square"></i> Temas Principales</div>
+                <div class="insight-value" id="top-topic">Servicio al Cliente</div>
+                <div class="insight-footer"><i data-lucide="trending-up"></i> +5% este mes</div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-header"><i data-lucide="clock"></i> Respuesta del Staff</div>
+                <div class="insight-value" id="response-time">2.4h</div>
+                <div class="insight-footer"><i data-lucide="check"></i> 85% de respuestas</div>
+            </div>
+            <div class="insight-card">
+                <div class="insight-header"><i data-lucide="thumbs-down"></i> Punto de Dolor</div>
+                <div class="insight-value" id="pain-point">Tiempos de espera</div>
+                <div class="insight-footer negative"><i data-lucide="alert-circle"></i> Frecuencia Alta</div>
+            </div>
+        </section> 
+        -->
+
+        <!-- Filters -->
+        <section class="controls">
+            <select id="filter-restaurant">
+                <option value="all">Todos los locales</option>
+            </select>
+            <select id="filter-sentiment">
+                <option value="all">Todos</option>
+                <option value="good">😊 Buenos</option>
+                <option value="neutral">😐 Neutrales</option>
+                <option value="bad">☹️ Malos</option>
+            </select>
+            <select id="sort-order">
+                <option value="newest">Más recientes</option>
+                <option value="oldest">Más antiguas</option>
+                <option value="best-ia">Mejor valoración IA</option>
+                <option value="worst-ia">Peor valoración IA</option>
+                <option value="best-google">Mejor valoración Google</option>
+                <option value="worst-google">Peor valoración Google</option>
+                <option value="discordance">Mayor discrepancia</option>
+                <option value="random">Aleatorio</option>
+            </select>
+            <input type="text" id="search-input" placeholder="Buscar en reseñas...">
+        </section>
+
+        <!-- Reviews List -->
+        <section class="reviews-list" id="reviews-container">
+            <!-- Cards will be injected here -->
+            <div class="loader"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <img src="McDonalds-logo-11.png" alt="McDonald's">
+                <span>Analytics Dashboard</span>
+            </div>
+            <p>&copy; 2026 McDonald's Insights System. Desarrollado para análisis profesional por Rubén.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" title="Volver arriba">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <!-- Game Overlay -->
+    <div id="game-overlay">
+        <div id="game-container">
+            <button class="close-game" title="Cerrar juego">
+                <i data-lucide="x"></i>
+            </button>
+            <div id="game-score">0</div>
+            <canvas id="game-canvas"></canvas>
+            <div class="game-instructions">
+                <p>Presiona <strong>Espacio</strong> para saltar</p>
+                <p>¡No dejes que los McNuggets te toquen!</p>
+            </div>
+            <div id="game-over-screen" style="display: none;">
+                <h2>¡Game Over!</h2>
+                <button id="restart-btn" class="btn btn-outline">Reintentar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
